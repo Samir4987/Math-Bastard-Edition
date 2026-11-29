@@ -113,3 +113,20 @@ From the python folder:
 
 ### Phase 8 limitations
 This phase evaluates standard trigonometric functions and converts angle units. It does not yet solve triangles, graph trigonometric functions, simplify symbolic trigonometric expressions, or solve trigonometric equations. Inverse sine and cosine accept inputs from -1 to 1; tangent is undefined when cosine is zero.
+
+
+## Phase 9: Geometry Lab
+- Browser lab: web/geometry.html
+- Python engine: python/geometry.py
+- 2D: square, rectangle, triangle (base-height and Heron's formula), and circle calculations.
+- 3D: cube, cuboid, sphere, cylinder, and cone volume/surface-area calculations.
+- Right-triangle calculations: hypotenuse and missing leg using the Pythagorean theorem.
+- Coordinate geometry: distance and midpoint between two points.
+- Browser lab includes a touchscreen keypad and selectable decimal precision.
+
+### Run Phase 9 tests
+From the python folder:
+`python -m unittest test_geometry.py`
+
+### Phase 9 limitations
+This phase covers common formula-based geometry. It does not yet include polygon angle calculations, arcs and sectors, vector geometry, geometric constructions, or interactive shape diagrams. Results use floating-point arithmetic.
