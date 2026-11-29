@@ -238,3 +238,21 @@ From the python folder:
 
 ### Phase 16 limitations
 This is a focused educational solver, not a general-purpose symbolic differential-equation system. The separable form requires n > -1; the first-order linear solver uses constant p and q; the second-order solver handles homogeneous equations with constant coefficients only. It does not yet solve arbitrary variable-coefficient equations, non-homogeneous second-order equations, systems of differential equations, Laplace transforms, or partial differential equations. Numerical floating-point coefficients are used.
+
+
+## Phase 17: Numerical Methods Lab
+- Browser lab: docs/numerical-methods.html
+- Offline copy: web/numerical-methods.html
+- Python engine: python/numerical_methods.py
+- Root finding: bisection and Newton–Raphson methods.
+- Numerical integration: composite trapezoidal rule and composite Simpson's 1/3 rule.
+- First-order ODE approximation: explicit Euler method.
+- Browser supports a touchscreen keypad and step-by-step iteration output.
+- Python uses a restricted AST expression evaluator; it does not execute arbitrary Python expressions.
+
+### Run Phase 17 tests
+From the python folder:
+`python -m unittest test_numerical_methods.py`
+
+### Phase 17 limitations
+Numerical methods produce approximations, not guaranteed exact answers. Bisection requires a sign-changing bracket (or an endpoint root); Newton–Raphson requires a suitable initial guess and a nonzero derivative. Simpson's 1/3 rule requires an even number of intervals. Euler's method can accumulate error and may be unstable for some problems. The browser and Python expression parsers support only basic arithmetic, powers, x/y variables, pi/e, and sin, cos, tan, sqrt, log, exp, abs. This phase does not include adaptive step sizing, Runge–Kutta methods, multivariable optimization, or automatic symbolic differentiation.
