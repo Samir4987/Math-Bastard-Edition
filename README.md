@@ -1,26 +1,25 @@
 # MATH: BASTARD EDITION — MULTILANGUAGE
 
-## Phase 1: Touchscreen arithmetic calculator
+## Phase 1: Arithmetic
+- Python touchscreen calculator: python/math_bastard.py
+- Offline browser calculator: web/index.html
 
-### Included
-- \`python/math_bastard.py\` — Python + Tkinter calculator.
-- \`web/index.html\`, \`style.css\`, \`app.js\` — offline browser edition.
+## Phase 2: Algebra Lab
+- Browser Algebra Lab: open web/algebra.html
+- Python algebra engine: python/algebra_engine.py
 
-### Run Python
-Open a terminal in the \`python\` folder and run:
-\`\`\`bash
-python math_bastard.py
-\`\`\`
-Requires Python 3 with Tkinter.
+### Phase 2 modes
+- Equation: linear and quadratic equations in x.
+- Simultaneous: two linear equations in x and y.
+- Simplify: combine like terms in supported polynomials.
+- Factor: factor supported single-variable quadratics when the roots are integers.
 
-### Run Web edition
-Open \`web/index.html\` in a browser. No internet connection or physical keyboard is required.
+### Supported syntax
+Use explicit multiplication (2*x; browser also accepts 2x). Use ^ for powers. Parentheses are supported. Polynomials are limited to total degree 2. Division is only supported by a non-zero constant.
 
-### Features
-- Addition, subtraction, multiplication and division
-- Parentheses, decimals, remainder, floor division and powers
-- Touch/click buttons, clear and delete
-- Basic operation-by-operation steps
+### Run Python algebra engine
+python algebra_engine.py
+The Python edition uses only the standard library.
 
-### Current limits
-This is the first foundation, not a universal symbolic math system. Algebra variables, calculus, matrices, statistics and number-system conversions are planned for later phases.
+## Current limitations
+This is an incremental calculator project, not a universal computer algebra system. It does not support inequalities, nonlinear systems, symbolic denominators, complex roots, or arbitrary-degree polynomials. Calculus, matrices, statistics and number-system conversions remain future phases.
