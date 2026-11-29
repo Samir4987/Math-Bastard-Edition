@@ -290,3 +290,16 @@ From the python folder:
 
 ### Phase 19 limitations
 This is an introductory Operations Research toolkit, not a full commercial solver. Integer programming is restricted to two variables and finite user-supplied integer bounds (at most 2,000,000 candidate points). The transportation solver uses numeric costs and capacities. Assignment uses zero-cost dummy rows or columns to handle rectangular matrices; dummy assignments are not real jobs or agents. It does not yet include a general simplex implementation, mixed-integer branch-and-bound, multi-commodity flow, scheduling, or stochastic optimization.
+
+
+## Phase 20: Account & Study Workspace (Final Phase)
+- Browser workspace: docs/workspace.html
+- Offline copy: web/workspace.html
+- Shared interface assets: workspace.css and workspace.js in both web/ and docs/.
+- Create and switch between local browser profiles (display name and username).
+- Save, edit, search, and delete equations, answers, worked steps, and study notes.
+- Export a profile backup as JSON and import/merge a previous backup.
+- Data is stored in the browser's localStorage on the current device; no password is collected and no server account or cloud synchronization is provided.
+
+### Important account and storage limitations
+These are local profiles, not secure online accounts. Anyone with access to the same browser profile may be able to open the saved workspace or inspect browser storage. Clearing site data/browser storage can erase profiles and saved work. Export backups regularly. For real authentication, cross-device synchronization, and private cloud storage, a trusted backend with server-side authentication and database access controls would be required.
