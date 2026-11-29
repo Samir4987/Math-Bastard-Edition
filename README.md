@@ -274,3 +274,19 @@ From the python folder:
 
 ### Phase 18 limitations
 Optimization is numerical. Golden-section search assumes a suitable unimodal objective over the supplied interval; it does not prove a global optimum for arbitrary functions. Gradient descent seeks a local minimum and depends on the starting point, learning rate, and tolerance. Gradients are estimated by finite differences. The browser edition supports only the listed elementary functions and one or two variables. Constraints, integer programming, global optimization, Hessian/Newton optimization, and higher-dimensional optimization are not included yet.
+
+
+## Phase 19: Operations Research Lab
+- Browser lab: docs/operations-research.html
+- Offline copy: web/operations-research.html
+- Python engine: python/operations_research.py
+- Assignment optimization: Hungarian algorithm for rectangular cost matrices, with zero-cost dummy assignments where needed.
+- Transportation optimization: minimum-cost flow with automatic balancing through a dummy source or destination when supply and demand differ.
+- Integer programming: bounded enumeration of feasible integer (x,y) points under linear constraints, with maximum/minimum objective selection.
+
+### Run Phase 19 tests
+From the python folder:
+`python -m unittest test_operations_research.py`
+
+### Phase 19 limitations
+This is an introductory Operations Research toolkit, not a full commercial solver. Integer programming is restricted to two variables and finite user-supplied integer bounds (at most 2,000,000 candidate points). The transportation solver uses numeric costs and capacities. Assignment uses zero-cost dummy rows or columns to handle rectangular matrices; dummy assignments are not real jobs or agents. It does not yet include a general simplex implementation, mixed-integer branch-and-bound, multi-commodity flow, scheduling, or stochastic optimization.
