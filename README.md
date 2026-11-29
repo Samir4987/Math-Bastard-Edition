@@ -34,7 +34,7 @@ From the python folder:
 python -m unittest test_number_systems.py
 
 ## Current limitations
-This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Calculus, matrices and statistics remain future phases.
+This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Statistics remains a future phase.
 
 
 ## Phase 4: Matrices Lab
@@ -51,3 +51,17 @@ python -m unittest test_matrices.py
 
 ## Current limitations
 Matrix calculations use floating-point numbers, so tiny rounding errors may occur. The solver currently handles square coefficient matrices with a unique solution.
+
+## Phase 5: Calculus Lab
+- Browser lab: web/calculus.html
+- Python engine: python/calculus.py
+- Operations: polynomial differentiation, indefinite integration, definite integration, and evaluating a derivative at a chosen x-value.
+- Enter coefficients from lowest power to highest, separated by commas. Example: `3, 0, 2` represents `3 + 2x²`.
+- Polynomials are limited to degree 20. The browser lab includes a touchscreen keypad.
+
+### Run Phase 5 tests
+From the python folder:
+`python -m unittest test_calculus.py`
+
+### Phase 5 limitations
+This first calculus version handles polynomials only. It does not yet support trigonometric, exponential, logarithmic, limit, or differential-equation operations. Floating-point arithmetic is used, so displayed results may contain small rounding differences.
