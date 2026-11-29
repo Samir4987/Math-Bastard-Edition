@@ -11,7 +11,7 @@ function parseValue(raw,base){
  return {n:num,d:den};
 }
 function formatValue(v,base){
- let n=v.n,d=v.d;if(d===0n)throw Error("Invalid calculation.");const neg=n<0n;if(neg)n=-n;
+ let n=v.n,d=v.d;if(d===0n)throw Error("Invalid calculation.");if(d<0n){n=-n;d=-d}const neg=n<0n;if(neg)n=-n;
  let whole=n/d,rem=n%d,out="";
  if(whole===0n)out="0";else{while(whole){out=DIGITS[Number(whole%BigInt(base))]+out;whole/=BigInt(base)}}
  if(rem){let f="";for(let i=0;i<16&&rem;i++){rem*=BigInt(base);const digit=rem/d;rem%=d;f+=DIGITS[Number(digit)]}out+="."+f.replace(/0+$/,"")}
