@@ -15,7 +15,7 @@ class TestOperationsResearch(unittest.TestCase):
 
     def test_transportation_balanced(self):
         result = transportation([[2, 3, 1], [5, 4, 8]], [30, 40], [20, 30, 20])
-        self.assertAlmostEqual(result["total_cost"], 150)
+        self.assertAlmostEqual(result["total_cost"], 210)
         self.assertEqual(len(result["plan"]), 2)
 
     def test_transportation_dummy_destination(self):
