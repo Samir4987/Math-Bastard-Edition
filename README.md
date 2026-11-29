@@ -5,7 +5,7 @@
 - Offline browser calculator: web/index.html
 
 ## Phase 2: Algebra Lab
-- Browser Algebra Lab: open web/algebra.html
+- Browser Algebra Lab: web/algebra.html
 - Python algebra engine: python/algebra_engine.py
 
 ### Phase 2 modes
@@ -17,9 +17,21 @@
 ### Supported syntax
 Use explicit multiplication (2*x; browser also accepts 2x). Use ^ for powers. Parentheses are supported. Polynomials are limited to total degree 2. Division is only supported by a non-zero constant.
 
-### Run Python algebra engine
-python algebra_engine.py
-The Python edition uses only the standard library.
+## Phase 3: Number Systems Lab
+- Browser lab: web/number-systems.html
+- Python engine: python/number_systems.py
+- Supported bases: binary (2), octal (8), decimal (10), hexadecimal (16).
+- Convert whole numbers and fractional values between supported bases.
+- Add, subtract, multiply and divide values in any one supported base.
+- Exact rational arithmetic is used internally; repeating fractional outputs are displayed to up to 16 base digits.
+
+### Run Python number systems engine
+From the python folder:
+python number_systems.py
+
+### Run Phase 3 tests
+From the python folder:
+python -m unittest test_number_systems.py
 
 ## Current limitations
-This is an incremental calculator project, not a universal computer algebra system. It does not support inequalities, nonlinear systems, symbolic denominators, complex roots, or arbitrary-degree polynomials. Calculus, matrices, statistics and number-system conversions remain future phases.
+This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Calculus, matrices and statistics remain future phases.
