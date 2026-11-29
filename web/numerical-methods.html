@@ -24,7 +24,25 @@ document.querySelectorAll("[data-k]").forEach(btn=>btn.onclick=()=>{const el=doc
 $("back").onclick=()=>{const el=document.activeElement;if(el&&el.tagName==="INPUT"){const p=el.selectionStart??el.value.length;el.setRangeText("",Math.max(0,p-1),p,"end");el.focus()}};
 function number(id){const v=Number($(id).value);if(!Number.isFinite(v))throw Error("Invalid finite number: "+id);return v}
 function int(id,min,max){const v=number(id);if(!Number.isInteger(v)||v<min||v>max)throw Error(id+" must be an integer from "+min+" to "+max);return v}
-function compile(expr,vars){let s=expr.trim().replace(/\^/g,"**").replace(/\bpi\b/gi,"Math.PI").replace(/\be\b/g,"Math.E").replace(/\b(sin|cos|tan|sqrt|log|exp|abs)\s*\(/gi,(_,f)=>"Math."+({log:"log",sin:"sin",cos:"cos",tan:"tan",sqrt:"sqrt",exp:"exp",abs:"abs"}[f.toLowerCase()])+"(");if(!/^[0-9x y+\-*/().,\sA-Za-z*]+$/i.test(s))throw Error("Unsupported characters in expression.");if(/\b(?:window|document|constructor|eval|Function|globalThis|process|require)\b/i.test(s))throw Error("Unsupported expression.");let fn;try{fn=Function(...vars,'"use strict";return ('+s+');')}catch(e){throw Error("Could not parse expression.");}return (...args)=>{const v=fn(...args);if(typeof v!=="number"||!Number.isFinite(v))throw Error("Expression became undefined or non-finite.");return v}}
+function compile(expr,vars){
+ const names=new Set(vars), funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,log:Math.log,exp:Math.exp,abs:Math.abs};
+ const tokens=expr.match(/\\s*(?:(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?|[A-Za-z_][A-Za-z_0-9]*|[()+\\-*/^])\\s*/gi);
+ if(!tokens)throw Error("Invalid expression.");
+ const raw=tokens.map(t=>t.trim()).filter(Boolean);let pos=0;
+ function peek(){return raw[pos]}function take(){return raw[pos++]}
+ function primary(){const t=take();if(t===undefined)throw Error("Unexpected end of expression.");
+  if(t==="("){const v=add();if(take()!==")")throw Error("Missing closing parenthesis.");return v}
+  if(/^\\d|^\\./.test(t)){const n=Number(t);if(!Number.isFinite(n))throw Error("Invalid number.");return n}
+  if(/^[A-Za-z_]/.test(t)){const name=t.toLowerCase();if(name==="pi")return Math.PI;if(name==="e")return Math.E;
+   if(funcs[name]&&peek()==="("){take();const a=add();if(take()!==")")throw Error("Missing function parenthesis.");return funcs[name](a)}
+   if(names.has(name))return values[name];throw Error("Unknown name: "+t)}
+  throw Error("Unexpected token: "+t)}
+ function power(){let a=primary();if(peek()==="^"){take();a=Math.pow(a,unary())}return a}
+ function unary(){if(peek()==="+"){take();return unary()}if(peek()==="-"){take();return -unary()}return power()}
+ function mul(){let a=unary();while(peek()==="*"||peek()==="/"){const op=take(),b=unary();a=op==="*"?a*b:a/b}return a}
+ function add(){let a=mul();while(peek()==="+"||peek()==="-"){const op=take(),b=mul();a=op==="+"?a+b:a-b}return a}
+ const values={};return (...args)=>{if(args.length!==vars.length)throw Error("Wrong number of variables.");vars.forEach((n,i)=>values[n]=args[i]);pos=0;const result=add();if(pos!==raw.length)throw Error("Unexpected token: "+peek());if(!Number.isFinite(result))throw Error("Expression became undefined or non-finite.");return result}
+}
 function fmt(x){return Number(x.toPrecision(11)).toString()}
 function run(){try{const m=$("mode").value,c=configs[m],v={};c.forEach(([id])=>{if(id==="f"||id==="df")v[id]=$(id).value;else v[id]=number(id)});let out=[];
 if(m==="bisect"){const f=compile(v.f,["x"]),a=v.a,b=v.b,t=v.tol,N=int("max",1,10000);if(!(t>0&&a<b))throw Error("Require tolerance > 0 and a < b.");let fa=f(a),fb=f(b);if(fa===0||fb===0){out.push("An endpoint is already a root: "+(fa===0?a:b));}else{if(fa*fb>0)throw Error("f(a) and f(b) must have opposite signs.");let lo=a,hi=b,mid=0;for(let i=1;i<=N;i++){mid=(lo+hi)/2;const fm=f(mid);out.push("Iteration "+i+": midpoint = "+fmt(mid)+", f(mid) = "+fmt(fm));if(Math.abs(fm)<=t||Math.abs(hi-lo)/2<=t){out.push("Approximate root: "+fmt(mid),"Iterations: "+i);break}if(fa*fm<0){hi=mid;fb=fm}else{lo=mid;fa=fm}if(i===N)out.push("Maximum iterations reached; last midpoint shown: "+fmt(mid))}}}
