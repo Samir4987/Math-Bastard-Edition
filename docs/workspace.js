@@ -1,8 +1,10 @@
 (()=>{'use strict';
+const $=id=>document.getElementById(id);
+if(!window.supabase||typeof window.supabase.createClient!=='function'){const panel=$('authMessage');if(panel)panel.textContent='The account system could not load its Supabase library. Check your internet connection, then refresh the page.';return;}
 const SUPABASE_URL='https://prxpkpswmkkmpfwdzrek.supabase.co';
 const SUPABASE_KEY='sb_publishable_B4EWxxONznFyTzeS92h4eA_QAV021qj';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id), LOCAL_KEY='mbe.phase20.accounts.v1';
+const LOCAL_KEY='mbe.phase20.accounts.v1';
 let user=null,profile=null,editingEquation=null,editingNote=null,importCandidate=null,equations=[],notes=[];
 const msg=(id,s)=>$(id).textContent=s;
 const usernameOK=s=>/^[a-z0-9_]{3,24}$/.test(s);
