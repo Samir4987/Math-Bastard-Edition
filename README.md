@@ -256,3 +256,21 @@ From the python folder:
 
 ### Phase 17 limitations
 Numerical methods produce approximations, not guaranteed exact answers. Bisection requires a sign-changing bracket (or an endpoint root); Newton–Raphson requires a suitable initial guess and a nonzero derivative. Simpson's 1/3 rule requires an even number of intervals. Euler's method can accumulate error and may be unstable for some problems. The browser and Python expression parsers support only basic arithmetic, powers, x/y variables, pi/e, and sin, cos, tan, sqrt, log, exp, abs. This phase does not include adaptive step sizing, Runge–Kutta methods, multivariable optimization, or automatic symbolic differentiation.
+
+
+## Phase 18: Optimization Lab
+- Browser lab: docs/optimization.html
+- Offline copy: web/optimization.html
+- Python engine: python/optimization.py
+- Golden-section search for one-variable bounded minimum or maximum.
+- Finite-difference gradient descent for one- or two-variable objective functions.
+- Uses a backtracking step-size search to help reduce the objective during gradient descent.
+- Browser interface includes a touchscreen keypad and iteration output.
+- Python uses a restricted AST evaluator; arbitrary Python expressions are not executed.
+
+### Run Phase 18 tests
+From the python folder:
+`python -m unittest test_optimization.py`
+
+### Phase 18 limitations
+Optimization is numerical. Golden-section search assumes a suitable unimodal objective over the supplied interval; it does not prove a global optimum for arbitrary functions. Gradient descent seeks a local minimum and depends on the starting point, learning rate, and tolerance. Gradients are estimated by finite differences. The browser edition supports only the listed elementary functions and one or two variables. Constraints, integer programming, global optimization, Hessian/Newton optimization, and higher-dimensional optimization are not included yet.
