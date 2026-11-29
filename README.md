@@ -34,7 +34,7 @@ From the python folder:
 python -m unittest test_number_systems.py
 
 ## Current limitations
-This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Statistics remains a future phase.
+This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. 
 
 
 ## Phase 4: Matrices Lab
@@ -65,3 +65,20 @@ From the python folder:
 
 ### Phase 5 limitations
 This first calculus version handles polynomials only. It does not yet support trigonometric, exponential, logarithmic, limit, or differential-equation operations. Floating-point arithmetic is used, so displayed results may contain small rounding differences.
+
+
+## Phase 6: Statistics Lab
+- Browser lab: web/statistics.html
+- Python engine: python/stats_lab.py
+- Descriptive statistics: mean, median, mode, range, population/sample variance and standard deviation.
+- Quartiles (median-of-halves convention), interquartile range, and frequency tables.
+- Counting: permutations (nPr) and combinations (nCr).
+- Dataset input supports comma-, semicolon-, or whitespace-separated finite numbers; maximum 10,000 values.
+- Browser lab includes a touchscreen keypad and step-by-step explanations.
+
+### Run Phase 6 tests
+From the python folder:
+`python -m unittest test_stats_lab.py`
+
+### Phase 6 limitations
+This phase covers descriptive statistics and basic counting only. It does not yet include probability distributions, hypothesis testing, regression, correlation, or graphing. Sample variance and sample standard deviation require at least two observations. Quartiles use the median-of-halves convention.
