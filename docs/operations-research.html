@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 19 — Operations Research Lab</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#10131b;color:#edf0f7;font:16px system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px}h1{margin-bottom:4px}p,.muted{color:#aab4c7}.panel{background:#1b2230;border:1px solid #354158;border-radius:14px;padding:16px;margin:16px 0}
+label{display:block;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid #56627a;background:#0e1420;color:#fff;font:inherit}
+textarea{min-height:86px}button{padding:12px;border:0;border-radius:9px;background:#8db5ff;color:#10131b;font-weight:700;font-size:1rem;margin-top:12px;width:100%}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d121c;padding:12px;border-radius:8px;margin-top:12px;min-height:50px}
+small{color:#aab4c7}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs a{color:#b9d0ff}
+</style></head><body><main>
+<h1>MATH: BASTARD EDITION</h1><p>PHASE 19 · OPERATIONS RESEARCH LAB</p>
+<p class="muted">Assignment · Transportation · Integer programming</p>
+<section class="panel"><h2>1. Assignment problem</h2>
+<p>Enter a rectangular cost matrix. Use commas between columns and new lines between rows.</p>
+<label for="assign">Cost matrix</label><textarea id="assign">9,2,7
+6,4,3
+5,8,1</textarea>
+<button onclick="runAssignment()">Find minimum-cost assignment</button><div class="result" id="assignOut">Result appears here.</div></section>
+<section class="panel"><h2>2. Transportation problem</h2>
+<p>Enter costs as rows. Supply and demand are comma-separated. Unequal totals are balanced with a zero-cost dummy row or column.</p>
+<label for="costs">Cost matrix</label><textarea id="costs">2,3,1
+5,4,8</textarea>
+<label for="supply">Supply</label><input id="supply" value="30,40">
+<label for="demand">Demand</label><input id="demand" value="20,30,20">
+<button onclick="runTransport()">Find minimum-cost shipping plan</button><div class="result" id="transportOut">Result appears here.</div></section>
+<section class="panel"><h2>3. Bounded integer programming</h2>
+<label for="objective">Objective coefficients (cx,cy) for Z=cx*x+cy*y</label><input id="objective" value="3,5">
+<label for="goal">Goal</label><select id="goal"><option value="max">Maximum</option><option value="min">Minimum</option></select>
+<label for="constraints">Constraints (one per line: a,b,relation,c)</label><textarea id="constraints">1,0,<=,4
+0,1,<=,6
+3,2,<=,18</textarea>
+<label for="xbounds">Integer x bounds (min,max)</label><input id="xbounds" value="0,20">
+<label for="ybounds">Integer y bounds (min,max)</label><input id="ybounds" value="0,20">
+<button onclick="runInteger()">Optimize integer points</button><div class="result" id="integerOut">Result appears here.</div></section>
+<p class="muted">Educational numerical tool. Integer optimization uses bounded enumeration; it is not a general-purpose MILP solver. Assignment and transportation use numerical costs.</p>
+<p><a href="index.html" style="color:#b9d0ff">← Back to calculator homepage</a></p>
+</main><script>
+function matrix(id){return document.getElementById(id).value.trim().split(/\n+/).map(r=>r.trim().split(/[ ,;]+/).map(Number))}
+function nums(id){return document.getElementById(id).value.trim().split(/[ ,;]+/).map(Number)}
+function show(id,s){document.getElementById(id).textContent=s}
+function validMatrix(a){return a.length&&a[0].length&&a.every(r=>r.length===a[0].length&&r.every(Number.isFinite))}
+function hungarian(cost){
+ const rows=cost.length,cols=cost[0].length,n=Math.max(rows,cols),a=Array.from({length:n+1},()=>Array(n+1).fill(0));
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)a[i+1][j+1]=cost[i][j];
+ const u=Array(n+1).fill(0),v=Array(n+1).fill(0),p=Array(n+1).fill(0),way=Array(n+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0,minv=Array(n+1).fill(Infinity),used=Array(n+1).fill(false);
+ do{used[j0]=true;const i0=p[j0];let delta=Infinity,j1=0;
+ for(let j=1;j<=n;j++)if(!used[j]){const cur=a[i0][j]-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<delta){delta=minv[j];j1=j}}
+ for(let j=0;j<=n;j++)if(used[j]){u[p[j]]+=delta;v[j]-=delta}else minv[j]-=delta;j0=j1;
+ }while(p[j0]!==0);
+ do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0!==0)}
+ const out=[];for(let j=1;j<=n;j++)if(p[j]&&p[j]<=rows&&j<=cols)out.push([p[j],j,cost[p[j]-1][j-1]]);
+ return {out,total:out.reduce((s,r)=>s+r[2],0)}
+}
+function runAssignment(){try{const a=matrix('assign');if(!validMatrix(a))throw Error('Enter a valid rectangular numeric matrix.');const r=hungarian(a);show('assignOut',r.out.map(x=>'Row '+x[0]+' → column '+x[1]+' (cost '+x[2]+')').join('\n')+'\nTotal minimum cost: '+r.total)}catch(e){show('assignOut','Error: '+e.message)}}
+function runTransport(){try{const c=matrix('costs'),s=nums('supply'),d=nums('demand');if(!validMatrix(c)||s.length!==c.length||d.length!==c[0].length||[...s,...d].some(x=>!Number.isFinite(x)||x<0))throw Error('Check matrix dimensions and non-negative supply/demand.');
+let supply=s.slice(),demand=d.slice(),cost=c.map(r=>r.slice());if(supply.reduce((a,b)=>a+b,0)<demand.reduce((a,b)=>a+b,0)){cost.push(Array(demand.length).fill(0));supply.push(demand.reduce((a,b)=>a+b,0)-supply.reduce((a,b)=>a+b,0))}else if(supply.reduce((a,b)=>a+b,0)>demand.reduce((a,b)=>a+b,0)){cost=cost.map(r=>r.concat(0));demand.push(supply.reduce((a,b)=>a+b,0)-demand.reduce((a,b)=>a+b,0))}
+const m=supply.length,n=demand.length,N=2+m+n,src=0,si=1,di=1+m,sink=N-1,g=Array.from({length:N},()=>[]);
+function edge(u,v,cap,w){g[u].push({v,cap,c:w,rev:g[v].length});g[v].push({v:u,cap:0,c:-w,rev:g[u].length-1})}
+for(let i=0;i<m;i++)edge(src,si+i,supply[i],0);
+const refs=[];for(let i=0;i<m;i++)for(let j=0;j<n;j++){const idx=g[si+i].length;edge(si+i,di+j,Infinity,cost[i][j]);refs.push([i,j,idx])}
+for(let j=0;j<n;j++)edge(di+j,sink,demand[j],0);
+let sent=0,total=0,required=supply.reduce((a,b)=>a+b,0);
+while(sent<required-1e-8){const dist=Array(N).fill(Infinity),prev=Array(N).fill(null),inq=Array(N).fill(false),q=[src];dist[src]=0;inq[src]=true;
+for(let qi=0;qi<q.length;qi++){const u=q[qi];inq[u]=false;for(let k=0;k<g[u].length;k++){const e=g[u][k];if(e.cap>1e-9&&dist[e.v]>dist[u]+e.c+1e-10){dist[e.v]=dist[u]+e.c;prev[e.v]=[u,k];if(!inq[e.v]){q.push(e.v);inq[e.v]=true}}}}
+if(!prev[sink])throw Error('No feasible transportation route.');let amount=required-sent,vtx=sink;while(vtx!==src){const [u,k]=prev[vtx];amount=Math.min(amount,g[u][k].cap);vtx=u}vtx=sink;while(vtx!==src){const [u,k]=prev[vtx],e=g[u][k];e.cap-=amount;g[vtx][e.rev].cap+=amount;vtx=u}sent+=amount;total+=amount*dist[sink]}
+const plan=Array.from({length:m},()=>Array(n).fill(0));for(const [i,j,k] of refs){const e=g[si+i][k];plan[i][j]=g[e.v][e.rev].cap}
+show('transportOut','Shipping plan (units):\n'+plan.map(r=>r.map(x=>+x.toFixed(5)).join('  ')).join('\n')+'\nMinimum total cost: '+total)}catch(e){show('transportOut','Error: '+e.message)}}
+function runInteger(){try{const [cx,cy]=nums('objective'),[xmin,xmax]=nums('xbounds'),[ymin,ymax]=nums('ybounds'),goal=document.getElementById('goal').value,lines=document.getElementById('constraints').value.trim().split(/\n+/);if(![cx,cy,xmin,xmax,ymin,ymax].every(Number.isFinite)||![xmin,xmax,ymin,ymax].every(Number.isInteger)||xmin>xmax||ymin>ymax||(xmax-xmin+1)*(ymax-ymin+1)>2000000)throw Error('Use finite objective values and valid integer bounds (maximum 2,000,000 points).');
+const cons=lines.map((line,i)=>{const p=line.split(',').map(x=>x.trim());if(p.length!==4||!['<=','>=','='].includes(p[2])||![Number(p[0]),Number(p[1]),Number(p[3])].every(Number.isFinite))throw Error('Invalid constraint on line '+(i+1));return [Number(p[0]),Number(p[1]),p[2],Number(p[3])]});
+let best=goal==='max'?-Infinity:Infinity,points=[],count=0;for(let x=xmin;x<=xmax;x++)for(let y=ymin;y<=ymax;y++){if(cons.every(([a,b,r,c])=>r==='<='?a*x+b*y<=c+1e-9:r==='>='?a*x+b*y>=c-1e-9:Math.abs(a*x+b*y-c)<1e-9)){count++;const z=cx*x+cy*y;if(goal==='max'?z>best+1e-9:z<best-1e-9){best=z;points=[[x,y]]}else if(Math.abs(z-best)<1e-9)points.push([x,y])}}
+if(!count)throw Error('No feasible integer points in these bounds.');show('integerOut','Feasible integer points: '+count+'\nOptimal value: '+best+'\nOptimal point(s): '+points.map(p=>'('+p.join(', ')+')').join(', '))}catch(e){show('integerOut','Error: '+e.message)}}
+</script></body></html>
