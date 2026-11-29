@@ -204,3 +204,20 @@ From the python folder:
 
 ### Phase 14 limitations
 This is numerical complex arithmetic, not a symbolic complex algebra system. Integer powers are limited to exponents from −10000 to 10000. The browser displays principal square-root pair values using floating-point arithmetic. It does not yet include complex equation solving, complex graphs, or symbolic simplification.
+
+
+## Phase 15: Linear Programming Lab
+- Browser lab: web/linear-programming.html
+- Python engine: python/linear_programming.py
+- Optimize a two-variable linear objective (maximum or minimum) subject to linear constraints.
+- Constraint format: one per line as `a,b,<=,c`, meaning ax + by <= c. Also supports >= and =.
+- Assumes x >= 0 and y >= 0 by default.
+- Enumerates pairwise boundary intersections, filters feasible vertices, evaluates the objective at each vertex, and reports the best candidate(s).
+- Browser includes a feasible-vertex plot; Python uses exact fractions with the standard-library fractions module.
+
+### Run Phase 15 tests
+From the python folder:
+`python -m unittest test_linear_programming.py`
+
+### Phase 15 limitations
+This is a two-variable vertex-enumeration solver, not a general simplex or interior-point optimizer. It reports the best value among feasible vertices and does not certify unboundedness or handle feasible regions without vertices. Floating-point plotting in the browser may have small rounding tolerances; Python calculations use exact rational values for decimal/fraction inputs.
