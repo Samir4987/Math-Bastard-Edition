@@ -16,6 +16,9 @@ class NumberSystemTests(unittest.TestCase):
         self.assertEqual(ns.calculate("A", "2", "*", 16)[0], "14")
     def test_division(self):
         self.assertEqual(ns.calculate("1", "10", "/", 2)[0], "0.1")
+    def test_empty_decimal_point(self):
+        with self.assertRaises(ValueError):
+            ns.parse_number(".", 10)
     def test_invalid_digit(self):
         with self.assertRaises(ValueError):
             ns.parse_number("102", 2)
