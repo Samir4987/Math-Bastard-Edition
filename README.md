@@ -172,3 +172,19 @@ The solver uses floating-point arithmetic and reports real roots only. Single-va
 - A broad school-to-introductory-college reference covering arithmetic, percentages, algebra, equations, sequences and series, 2D/3D geometry, coordinate geometry, trigonometry, vectors, matrices, calculus, statistics, probability, counting, growth and interest.
 - Each topic includes key formulas and worked numerical examples, with important conditions and notation notes.
 - This is a curated core reference, not an exhaustive encyclopedia of every school curriculum or university specialization.
+
+
+## Phase 13: Scientific Calculator
+- Browser lab: web/scientific.html
+- Python engine: python/scientific_calculator.py
+- Operations: trigonometric and inverse trigonometric functions, square/cube roots, logarithms, exponentials, absolute value, floor, ceiling, rounding, and factorial.
+- Constants: pi and e. The previous answer can be reused with Ans.
+- Degree/radian modes for trigonometric functions; configurable display precision in the browser.
+- Browser touchscreen keypad; Python uses a restricted AST evaluator and never uses eval/exec.
+
+### Run Phase 13 tests
+From the python folder:
+`python -m unittest test_scientific_calculator.py`
+
+### Phase 13 limitations
+This is a numerical scientific calculator, not a symbolic algebra system. It does not simplify expressions symbolically, solve arbitrary equations, support complex numbers, or provide programmable memory/history. Factorial is limited to integer inputs from 0 to 170. Floating-point rounding applies.
