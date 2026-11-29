@@ -1,0 +1,31 @@
+{
+  "name": "MATH: BASTARD EDITION — Multilanguage Mathematical Workspace",
+  "short_name": "Math Bastard",
+  "description": "A multi-domain mathematical calculator and learning workspace with step-by-step solutions, number systems, saved equations and notes.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03081b",
+  "theme_color": "#00aaff",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
