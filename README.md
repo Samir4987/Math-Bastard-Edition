@@ -97,3 +97,19 @@ From the python folder:
 
 ### Phase 7 limitations
 Classical probability calculations assume equally likely outcomes. Event A/B calculations use counts from one shared sample space; the user must supply a valid overlap count. This phase does not yet include probability distributions, random simulations, Bayes' theorem, or hypothesis testing.
+
+
+## Phase 8: Trigonometry Lab
+- Browser lab: web/trigonometry.html
+- Python engine: python/trigonometry.py
+- Functions: sine, cosine, tangent, inverse sine, inverse cosine, and inverse tangent.
+- Supports degree and radian angle modes, plus degree/radian conversion.
+- Browser lab includes a touchscreen keypad, selectable decimal precision, and step-by-step explanations.
+- Python uses the standard-library `math` module.
+
+### Run Phase 8 tests
+From the python folder:
+`python -m unittest test_trigonometry.py`
+
+### Phase 8 limitations
+This phase evaluates standard trigonometric functions and converts angle units. It does not yet solve triangles, graph trigonometric functions, simplify symbolic trigonometric expressions, or solve trigonometric equations. Inverse sine and cosine accept inputs from -1 to 1; tangent is undefined when cosine is zero.
