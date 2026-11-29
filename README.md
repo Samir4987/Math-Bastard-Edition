@@ -303,3 +303,10 @@ This is an introductory Operations Research toolkit, not a full commercial solve
 
 ### Important account and storage limitations
 These are local profiles, not secure online accounts. Anyone with access to the same browser profile may be able to open the saved workspace or inspect browser storage. Clearing site data/browser storage can erase profiles and saved work. Export backups regularly. For real authentication, cross-device synchronization, and private cloud storage, a trusted backend with server-side authentication and database access controls would be required.
+
+## Final UI development (not a new phase)
+- Added a collapsible shared sidebar across all 20 phase pages, with direct navigation and a highlighted current page.
+- Added an account/workspace shortcut in the sidebar.
+- Added local profile editing for display name and username, including username validation and duplicate checks.
+- Shared sidebar assets are `docs/sidebar.css` / `docs/sidebar.js` and offline copies in `web/`.
+- The account system remains local-browser storage; this UI update does not add online authentication or cloud sync.
