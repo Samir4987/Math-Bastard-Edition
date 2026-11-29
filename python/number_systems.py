@@ -16,6 +16,8 @@ def parse_number(value, base):
     if not s or s.count(".") > 1:
         raise ValueError("Invalid number format.")
     whole, dot, frac = s.partition(".")
+    if not whole and not frac:
+        raise ValueError("Enter at least one digit.")
     whole = whole or "0"
     if not dot and not whole:
         raise ValueError("Enter a number.")
