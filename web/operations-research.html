@@ -8,7 +8,7 @@ label{display:block;margin:10px 0 5px}input,textarea,select{width:100%;padding:1
 textarea{min-height:86px}button{padding:12px;border:0;border-radius:9px;background:#8db5ff;color:#10131b;font-weight:700;font-size:1rem;margin-top:12px;width:100%}
 .result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d121c;padding:12px;border-radius:8px;margin-top:12px;min-height:50px}
 small{color:#aab4c7}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs a{color:#b9d0ff}
-</style></head><body><main>
+</style><link rel="stylesheet" href="sidebar.css"></head><body><main>
 <h1>MATH: BASTARD EDITION</h1><p>PHASE 19 · OPERATIONS RESEARCH LAB</p>
 <p class="muted">Assignment · Transportation · Integer programming</p>
 <section class="panel"><h2>1. Assignment problem</h2>
@@ -71,4 +71,4 @@ function runInteger(){try{const [cx,cy]=nums('objective'),[xmin,xmax]=nums('xbou
 const cons=lines.map((line,i)=>{const p=line.split(',').map(x=>x.trim());if(p.length!==4||!['<=','>=','='].includes(p[2])||![Number(p[0]),Number(p[1]),Number(p[3])].every(Number.isFinite))throw Error('Invalid constraint on line '+(i+1));return [Number(p[0]),Number(p[1]),p[2],Number(p[3])]});
 let best=goal==='max'?-Infinity:Infinity,points=[],count=0;for(let x=xmin;x<=xmax;x++)for(let y=ymin;y<=ymax;y++){if(cons.every(([a,b,r,c])=>r==='<='?a*x+b*y<=c+1e-9:r==='>='?a*x+b*y>=c-1e-9:Math.abs(a*x+b*y-c)<1e-9)){count++;const z=cx*x+cy*y;if(goal==='max'?z>best+1e-9:z<best-1e-9){best=z;points=[[x,y]]}else if(Math.abs(z-best)<1e-9)points.push([x,y])}}
 if(!count)throw Error('No feasible integer points in these bounds.');show('integerOut','Feasible integer points: '+count+'\nOptimal value: '+best+'\nOptimal point(s): '+points.map(p=>'('+p.join(', ')+')').join(', '))}catch(e){show('integerOut','Error: '+e.message)}}
-</script></body></html>
+</script><script src="sidebar.js"></script></body></html>
