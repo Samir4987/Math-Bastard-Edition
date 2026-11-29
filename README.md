@@ -188,3 +188,19 @@ From the python folder:
 
 ### Phase 13 limitations
 This is a numerical scientific calculator, not a symbolic algebra system. It does not simplify expressions symbolically, solve arbitrary equations, support complex numbers, or provide programmable memory/history. Factorial is limited to integer inputs from 0 to 170. Floating-point rounding applies.
+
+
+## Phase 14: Complex Numbers Lab
+- Browser lab: web/complex.html
+- Python engine: python/complex_numbers.py
+- Operations: addition, subtraction, multiplication, division, conjugate, modulus, argument, polar form, square roots, and integer powers.
+- Uses the standard form a + bi, where i² = −1. Argument is shown in radians and degrees in the browser.
+- Browser lab includes responsive real/imaginary input fields and configurable display precision.
+- Python uses the standard-library complex-number support.
+
+### Run Phase 14 tests
+From the python folder:
+`python -m unittest test_complex_numbers.py`
+
+### Phase 14 limitations
+This is numerical complex arithmetic, not a symbolic complex algebra system. Integer powers are limited to exponents from −10000 to 10000. The browser displays principal square-root pair values using floating-point arithmetic. It does not yet include complex equation solving, complex graphs, or symbolic simplification.
