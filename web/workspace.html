@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 20 — Account & Study Workspace</title><link rel="stylesheet" href="workspace.css"></head>
+<body><main class="app"><header><p class="eyebrow">MATH: BASTARD EDITION · FINAL PHASE</p><h1>Account & Study Workspace</h1><p>Create a local profile, save equations, and keep mathematics notes together.</p></header>
+<section id="accountPanel" class="panel"><h2>Choose your local account</h2><p class="muted">Profiles are stored only in this browser on this device. No password is collected.</p>
+<label for="profileSelect">Existing profile</label><select id="profileSelect"><option value="">Choose a profile…</option></select>
+<button id="openProfile">Open profile</button><div class="divider">or create a new profile</div>
+<label for="newName">Display name</label><input id="newName" maxlength="40" placeholder="Your name or nickname">
+<label for="newUsername">Username</label><input id="newUsername" maxlength="24" placeholder="e.g. math_explorer">
+<button id="createProfile">Create local account</button><p id="accountMessage" class="message" aria-live="polite"></p></section>
+<section id="workspace" hidden>
+<div class="topbar"><div><span class="muted">Signed in locally as</span><strong id="activeUser"></strong></div><button id="switchProfile" class="secondary">Switch profile</button></div>
+<nav class="tabs"><button class="tab active" data-tab="equations">Saved equations</button><button class="tab" data-tab="notes">Notes</button><button class="tab" data-tab="backup">Backup</button></nav>
+<section id="equations" class="panel tabpage"><h2>Save an equation</h2>
+<label for="equationTitle">Title</label><input id="equationTitle" maxlength="80" placeholder="e.g. Quadratic practice">
+<label for="equationText">Equation / expression</label><textarea id="equationText" rows="3" placeholder="e.g. x^2 - 5*x + 6 = 0"></textarea>
+<label for="equationAnswer">Answer or result (optional)</label><textarea id="equationAnswer" rows="2" placeholder="Your answer"></textarea>
+<label for="equationSteps">Working / steps (optional)</label><textarea id="equationSteps" rows="4" placeholder="Write your solution steps"></textarea>
+<button id="saveEquation">Save equation</button><p id="equationMessage" class="message" aria-live="polite"></p>
+<h2>Your equation library</h2><input id="equationSearch" placeholder="Search saved equations…"><div id="equationList" class="entries"></div></section>
+<section id="notes" class="panel tabpage" hidden><h2>Create a note</h2>
+<label for="noteTitle">Note title</label><input id="noteTitle" maxlength="80" placeholder="e.g. Integration rules">
+<label for="noteBody">Note</label><textarea id="noteBody" rows="8" placeholder="Write formulas, reminders, explanations…"></textarea>
+<button id="saveNote">Save note</button><p id="noteMessage" class="message" aria-live="polite"></p>
+<h2>Your notes</h2><input id="noteSearch" placeholder="Search notes…"><div id="noteList" class="entries"></div></section>
+<section id="backup" class="panel tabpage" hidden><h2>Backup & restore</h2><p>Export your current profile's equations and notes as a JSON backup. Keep it somewhere safe. Import a backup to restore or merge its entries.</p><button id="exportData">Export backup</button><label for="importFile">Import backup file</label><input id="importFile" type="file" accept="application/json,.json"><button id="importData">Import / merge backup</button><p id="backupMessage" class="message" aria-live="polite"></p><button id="deleteProfile" class="danger">Delete this local profile and its data</button></section>
+</section><footer><a href="index.html">← Back to calculator homepage</a></footer></main><script src="workspace.js"></script></body></html>
