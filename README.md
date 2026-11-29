@@ -1,2 +1,2 @@
 # Math-Bastard-Edition
-It's just a normal calculator 
+A multilingual, multi-language mathematical calculator with advanced calculations, step-by-step solutions, and a touch-friendly interface.
