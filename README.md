@@ -82,3 +82,18 @@ From the python folder:
 
 ### Phase 6 limitations
 This phase covers descriptive statistics and basic counting only. It does not yet include probability distributions, hypothesis testing, regression, correlation, or graphing. Sample variance and sample standard deviation require at least two observations. Quartiles use the median-of-halves convention.
+
+
+## Phase 7: Probability Lab
+- Browser lab: web/probability.html
+- Python engine: python/probability.py
+- Operations: single-event probability, complements, unions, intersections, conditional probability, and experimental probability.
+- Browser lab includes a touchscreen keypad and step-by-step formula explanations.
+- Python uses exact fractions through the standard-library `fractions.Fraction` module.
+
+### Run Phase 7 tests
+From the python folder:
+`python -m unittest test_probability.py`
+
+### Phase 7 limitations
+Classical probability calculations assume equally likely outcomes. Event A/B calculations use counts from one shared sample space; the user must supply a valid overlap count. This phase does not yet include probability distributions, random simulations, Bayes' theorem, or hypothesis testing.
