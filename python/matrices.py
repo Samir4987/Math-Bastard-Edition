@@ -24,18 +24,19 @@ def multiply(A,B):
     return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
 
 def rref(A, tol=1e-12):
-    M=_matrix(A); lead=0
-    for r in range(len(M)):
-        if lead>=len(M[0]): break
-        i=r
-        while i<len(M) and abs(M[i][lead])<tol: i+=1
-        if i==len(M): lead+=1; continue
-        M[i],M[r]=M[r],M[i]
-        pivot=M[r][lead]; M[r]=[x/pivot for x in M[r]]
+    M=_matrix(A); lead=0; row=0
+    while row<len(M) and lead<len(M[0]):
+        pivot_row=row
+        while pivot_row<len(M) and abs(M[pivot_row][lead])<tol: pivot_row+=1
+        if pivot_row==len(M):
+            lead+=1
+            continue
+        M[pivot_row],M[row]=M[row],M[pivot_row]
+        pivot=M[row][lead]; M[row]=[x/pivot for x in M[row]]
         for k in range(len(M)):
-            if k!=r:
-                factor=M[k][lead]; M[k]=[x-factor*y for x,y in zip(M[k],M[r])]
-        lead+=1
+            if k!=row:
+                factor=M[k][lead]; M[k]=[x-factor*y for x,y in zip(M[k],M[row])]
+        row+=1; lead+=1
     return [[0.0 if abs(x)<tol*100 else x for x in row] for row in M]
 
 def determinant(A):
