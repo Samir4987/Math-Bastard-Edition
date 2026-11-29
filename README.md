@@ -165,3 +165,10 @@ From the python folder:
 
 ### Phase 11 limitations
 The solver uses floating-point arithmetic and reports real roots only. Single-variable equations are limited to degree 2; systems must be linear in x and y. It does not solve inequalities, higher-degree equations, variable denominators, or symbolic/complex roots.
+
+## Phase 12: Mathematics Formula Handbook
+- Browser reference: docs/formula-handbook.html
+- Offline copy: web/formula-handbook.html
+- A broad school-to-introductory-college reference covering arithmetic, percentages, algebra, equations, sequences and series, 2D/3D geometry, coordinate geometry, trigonometry, vectors, matrices, calculus, statistics, probability, counting, growth and interest.
+- Each topic includes key formulas and worked numerical examples, with important conditions and notation notes.
+- This is a curated core reference, not an exhaustive encyclopedia of every school curriculum or university specialization.
