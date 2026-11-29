@@ -221,3 +221,20 @@ From the python folder:
 
 ### Phase 15 limitations
 This is a two-variable vertex-enumeration solver, not a general simplex or interior-point optimizer. It reports the best value among feasible vertices and does not certify unboundedness or handle feasible regions without vertices. Floating-point plotting in the browser may have small rounding tolerances; Python calculations use exact rational values for decimal/fraction inputs.
+
+
+## Phase 16: Differential Equations Lab
+- Browser lab: web/differential-equations.html
+- Python engine: python/differential_equations.py
+- Solve separable equations of the form y' = a*x^n*y^m (with n > -1).
+- Solve first-order linear equations y' + p*y = q for constant p and q, including y(0)=y0 initial-value problems.
+- Solve homogeneous second-order constant-coefficient equations y'' + a*y' + b*y = 0, including initial-value problems with y(0) and y'(0).
+- Second-order solutions cover distinct real roots, repeated real roots, and complex-conjugate roots.
+- Browser lab includes a touchscreen keypad and step-by-step derivations.
+
+### Run Phase 16 tests
+From the python folder:
+`python -m unittest test_differential_equations.py`
+
+### Phase 16 limitations
+This is a focused educational solver, not a general-purpose symbolic differential-equation system. The separable form requires n > -1; the first-order linear solver uses constant p and q; the second-order solver handles homogeneous equations with constant coefficients only. It does not yet solve arbitrary variable-coefficient equations, non-homogeneous second-order equations, systems of differential equations, Laplace transforms, or partial differential equations. Numerical floating-point coefficients are used.
