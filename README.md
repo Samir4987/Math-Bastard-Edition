@@ -20,7 +20,7 @@ Use explicit multiplication (2*x; browser also accepts 2x). Use ^ for powers. Pa
 ## Phase 3: Number Systems Lab
 - Browser lab: web/number-systems.html
 - Python engine: python/number_systems.py
-- Supported bases: binary (2), octal (8), decimal (10), hexadecimal (16).
+- Supported bases: binary (2), quinary (5), octal (8), decimal (10), hexadecimal (16).
 - Convert whole numbers and fractional values between supported bases.
 - Add, subtract, multiply and divide values in any one supported base.
 - Exact rational arithmetic is used internally; repeating fractional outputs are displayed to up to 16 base digits.
@@ -34,4 +34,4 @@ From the python folder:
 python -m unittest test_number_systems.py
 
 ## Current limitations
-This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Calculus, matrices and statistics remain future phases.
+This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Calculus, matrices and statistics remain future phases.
