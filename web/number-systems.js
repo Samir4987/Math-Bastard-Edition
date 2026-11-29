@@ -5,7 +5,7 @@ function parseValue(raw,base){
  let s=raw.trim().toUpperCase();if(!s)throw Error("Enter a number.");
  let sign=1n;if(s[0]==="-"||s[0]==="+"){if(s[0]==="-")sign=-1n;s=s.slice(1)}
  if(!s||((s.match(/\./g)||[]).length>1))throw Error("Invalid number format.");
- let [whole,frac=""]=s.split(".");whole=whole||"0";
+ let [whole,frac=""]=s.split(".");if(!whole&&!frac)throw Error("Enter at least one digit.");whole=whole||"0";
  const read=part=>{let n=0n;for(const ch of part){const d=DIGITS.indexOf(ch);if(d<0||d>=base)throw Error("Digit "+ch+" is not valid in base "+base+".");n=n*BigInt(base)+BigInt(d)}return n};
  const den=BigInt(base)**BigInt(frac.length),num=(read(whole)*den+read(frac))*sign;
  return {n:num,d:den};
