@@ -35,3 +35,19 @@ python -m unittest test_number_systems.py
 
 ## Current limitations
 This is an incremental calculator project, not a universal computer algebra system. The algebra engine is limited to degree-2 polynomials. Number-system conversion and arithmetic currently support bases 2, 5, 8, 10 and 16. Repeating fractional results are truncated to 16 fractional digits. Calculus, matrices and statistics remain future phases.
+
+
+## Phase 4: Matrices Lab
+- Browser lab: web/matrices.html
+- Python engine: python/matrices.py
+- Operations: addition, subtraction, multiplication, transpose, determinant, inverse, RREF and solving square linear systems with a single-column right-hand side.
+- Matrix dimensions are checked; matrices are limited to 12 × 12.
+- Browser lab includes a touchscreen keypad and configurable display precision.
+- Calculations use floating-point arithmetic; displayed values are rounded to the selected precision.
+
+### Run Phase 4 tests
+From the python folder:
+python -m unittest test_matrices.py
+
+## Current limitations
+Matrix calculations use floating-point numbers, so tiny rounding errors may occur. The solver currently handles square coefficient matrices with a unique solution.
