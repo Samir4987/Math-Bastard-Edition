@@ -17,9 +17,9 @@ def _mul(a, b):
 
 def _walk(node):
     if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-        return [float(node.value), 0.0, 0.0]
+        return [float(node.value), 0.0, 0.0, 0.0]
     if isinstance(node, ast.Name) and node.id.lower() in ("x", "y"):
-        return [0.0, 1.0, 0.0] if node.id.lower() == "x" else [0.0, 0.0, 1.0]
+        return [0.0, 1.0, 0.0, 0.0] if node.id.lower() == "x" else [0.0, 0.0, 0.0, 1.0]
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
         p = _walk(node.operand)
         return p if isinstance(node.op, ast.UAdd) else [-v for v in p]
@@ -35,7 +35,7 @@ def _walk(node):
         if isinstance(node.op, ast.Pow):
             if any(abs(v) > 1e-12 for v in b[1:]) or not 0 <= b[0] <= 2 or int(b[0]) != b[0]:
                 raise ValueError("Powers must be 0, 1 or 2.")
-            out = [1.0, 0.0, 0.0]
+            out = [1.0, 0.0, 0.0, 0.0]
             for _ in range(int(b[0])): out = _mul(out, a)
             return out
     raise ValueError("Use numbers, x, y, +, -, *, /, ^ and parentheses.")
@@ -55,7 +55,7 @@ def _fmt(value):
     return str(round(value)) if abs(value-round(value)) < 1e-9 else f"{value:.9g}"
 
 def solve_single(coefficients):
-    c, b, a = coefficients
+    c, b, a, y = coefficients\n    if abs(y) > 1e-10: raise ValueError("One-variable mode uses x only; y is not allowed.")
     steps = [f"Move all terms left: {_fmt(a)}x² + {_fmt(b)}x + {_fmt(c)} = 0"]
     if abs(a) < 1e-10 and abs(b) < 1e-10:
         return ("Every real number is a solution." if abs(c) < 1e-10 else "No solution.", steps, "The equation reduces to a constant equal to zero.")
@@ -95,7 +95,7 @@ def solve_system(first, second):
 def run(mode, first, second=""):
     p = equation(first)
     if mode == "single":
-        if abs(p[2]) > 1e-10: raise ValueError("One-variable mode uses x only; y is not allowed.")
+        
         return solve_single(p)
     if mode == "system":
         q = equation(second)
