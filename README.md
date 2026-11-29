@@ -130,3 +130,22 @@ From the python folder:
 
 ### Phase 9 limitations
 This phase covers common formula-based geometry. It does not yet include polygon angle calculations, arcs and sectors, vector geometry, geometric constructions, or interactive shape diagrams. Results use floating-point arithmetic.
+
+
+## Phase 10: Graphing Lab
+- Browser lab: web/graphing.html
+- Python engine: python/graphing.py
+- Plot single-variable functions of x on a configurable coordinate window.
+- Supported operators: addition, subtraction, multiplication, division, powers and parentheses.
+- Supported names: x, pi, e.
+- Supported functions: sin, cos, tan, sqrt, abs, log/ln and exp.
+- Browser graph uses SVG, with adjustable x/y ranges and 250–2000 plot samples.
+- Browser includes a touchscreen keypad and function sample details.
+- Python provides a restricted expression parser, point sampling and evaluation at a chosen x-value.
+
+### Run Phase 10 tests
+From the python folder:
+`python -m unittest test_graphing.py`
+
+### Phase 10 limitations
+This version plots one function at a time. It does not yet provide implicit equations, parametric or polar graphs, multiple functions on one graph, graph tracing, intersections, or automatic axis scaling. The expression parser intentionally supports a limited mathematical syntax and does not execute Python or JavaScript code.
