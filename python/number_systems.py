@@ -1,12 +1,12 @@
-"""Phase 3 number-system engine: exact conversions and arithmetic for bases 2, 8, 10 and 16."""
+"""Phase 3 number-system engine: exact conversions and arithmetic for bases 2, 5, 8, 10 and 16."""
 from fractions import Fraction
 
-BASES = (2, 8, 10, 16)
+BASES = (2, 5, 8, 10, 16)
 DIGITS = "0123456789ABCDEF"
 
 def parse_number(value, base):
     if base not in BASES:
-        raise ValueError("Base must be 2, 8, 10 or 16.")
+        raise ValueError("Base must be 2, 5, 8, 10 or 16.")
     s = str(value).strip().upper()
     if not s:
         raise ValueError("Enter a number.")
@@ -92,11 +92,11 @@ if __name__ == "__main__":
     try:
         if mode == "convert":
             value = input("Number: ")
-            source = int(input("From base (2, 8, 10, 16): "))
-            target = int(input("To base (2, 8, 10, 16): "))
+            source = int(input("From base (2, 5, 8, 10, 16): "))
+            target = int(input("To base (2, 5, 8, 10, 16): "))
             answer, steps = convert(value, source, target)
         elif mode == "calculate":
-            base = int(input("Base (2, 8, 10, 16): "))
+            base = int(input("Base (2, 5, 8, 10, 16): "))
             first = input("First number: ")
             operator = input("Operator (+, -, *, /): ").strip()
             second = input("Second number: ")
