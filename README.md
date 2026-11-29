@@ -149,3 +149,19 @@ From the python folder:
 
 ### Phase 10 limitations
 This version plots one function at a time. It does not yet provide implicit equations, parametric or polar graphs, multiple functions on one graph, graph tracing, intersections, or automatic axis scaling. The expression parser intentionally supports a limited mathematical syntax and does not execute Python or JavaScript code.
+
+
+## Phase 11: Equation Solver Lab
+- Browser lab: web/equation-solver.html
+- Python engine: python/equation_solver.py
+- Solve one-variable linear and quadratic equations, including repeated roots and equations with no real roots.
+- Solve 2 × 2 systems of linear equations using Cramer's rule.
+- Shows working steps and checks numerical solutions by substitution/residuals.
+- Browser lab includes a touchscreen keypad.
+
+### Run Phase 11 tests
+From the python folder:
+`python -m unittest test_equation_solver.py`
+
+### Phase 11 limitations
+The solver uses floating-point arithmetic and reports real roots only. Single-variable equations are limited to degree 2; systems must be linear in x and y. It does not solve inequalities, higher-degree equations, variable denominators, or symbolic/complex roots.
