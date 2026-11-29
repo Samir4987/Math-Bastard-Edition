@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 let mode="convert",activeInput="value";
-const DIGITS="0123456789ABCDEF",BASES=[2,8,10,16];
+const DIGITS="0123456789ABCDEF",BASES=[2,5,8,10,16];
 function parseValue(raw,base){
  let s=raw.trim().toUpperCase();if(!s)throw Error("Enter a number.");
  let sign=1n;if(s[0]==="-"||s[0]==="+"){if(s[0]==="-")sign=-1n;s=s.slice(1)}
